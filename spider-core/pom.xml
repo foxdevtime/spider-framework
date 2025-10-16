@@ -6,7 +6,7 @@
     <parent>
         <groupId>xyz.foxdevtime</groupId>
         <artifactId>spider-framework</artifactId>
-        <version>0.1.0-MVP</version>
+        <version>1.0.0-MVP</version>
     </parent>
 
     <artifactId>spider-core</artifactId>

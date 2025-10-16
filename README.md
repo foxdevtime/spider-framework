@@ -8,10 +8,10 @@
 
 ### Шаг 1: Генерация ключей
 
-1. Скачайте последнюю версию `spider-devkit.jar` из раздела **[Releases](https://github.com/foxdevtime/spider-framework/releases)** и перенести его в удобный для вас каталог.
-2. В папке с файлом выполните команду:
+1. Скачайте последнюю версию `spider-devkit-[VERSION].jar` из раздела **[Releases](https://github.com/foxdevtime/spider-framework/releases)** и перенести его в удобный для вас каталог.
+2. В папке с файлом выполните команду (!!!замените [VERSION] на версию последнего релиза!!!):
    ```bash
-   java -jar spider-devkit.jar generate-keys
+   java -jar spider-devkit-[VERSION].jar generate-keys
    ```
 3. Появятся два файла:
     - `private.key` — **ваш СЕКРЕТНЫЙ ключ**. Храните его надёжно, никому не показывайте и не передавайте. Он нужен для создания лицензий. Украли его = взломали плагин.
@@ -40,10 +40,10 @@
 ```xml
 <dependencies>
     <dependency>
-        <groupId>com.github.foxdevtime</groupId>
+        <groupId>com.github.foxdevtime.spider-framework</groupId>
         <artifactId>spider-core</artifactId>
        <!-- Стараюсь обновлять, но лучше сверьте с актуальной версией -->
-        <version>0.1.0-MVP</version>
+        <version>1.0.0-MVP</version>
     </dependency>
 </dependencies>
 ```
@@ -77,7 +77,7 @@ repositories {
 ```groovy
 dependencies {
    // Стараюсь обновлять, но лучше сверьте с актуальной версией 
-    implementation 'com.github.foxdevtime:spider-core:0.1.0-MVP'
+    implementation 'com.github.foxdevtime.spider-framework:spider-core:1.0.0-MVP'
 }
 ```
 
@@ -85,7 +85,7 @@ dependencies {
 ```kotlin
 dependencies {
     // Стараюсь обновлять, но лучше сверьте с актуальной версией 
-    implementation("com.github.foxdevtime:spider-core:0.1.0-MVP")
+    implementation("com.github.foxdevtime.spider-framework:spider-core:1.0.0-MVP")
 }
 ```
 
@@ -95,7 +95,7 @@ dependencies {
 
 1. Поместите ваш публичный ключ в конфигурационный файл `spider.yml` в ресурсах вашего проекта:
    ```yml
-   public-key: "СОДЕРЖИМОЕ_ВАШЕГО_PUBLIC.KEY"
+   public-key: "PUBLIC.KEY"
    ```
 2. Убедитесь, что `spider.yml` содержится в итоговом `.jar` вашего плагина после компиляции. (ПКМ -> Открыть `.jar` в виде архива -> Найти `spider.yml`)
 
@@ -103,7 +103,7 @@ dependencies {
 
 1. Снова используйте DevKit для создания файла лицензии:
    ```bash
-   java -jar spider-devkit.jar sign
+   java -jar spider-devkit-[VERSION].jar sign
    ```
 2. Программа запросит ID клиента и срок действия, после чего создаст файл `license.key`.
 3. Передайте этот файл вашему клиенту (покупателю). Он должен поместить его в папку вашего плагина.

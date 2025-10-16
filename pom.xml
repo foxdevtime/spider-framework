@@ -6,7 +6,7 @@
 
     <groupId>xyz.foxdevtime</groupId>
     <artifactId>spider-framework</artifactId>
-    <version>0.1.0-MVP</version>
+    <version>1.0.0-MVP</version>
     <packaging>pom</packaging>
     <modules>
         <module>spider-core</module>
